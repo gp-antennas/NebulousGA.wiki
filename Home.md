@@ -2,6 +2,7 @@ Volume calculation using the tetrahedral method:
 
 Say we want to find the volume for a cube with 12 polygons. All meshes are made of triangles.
 ![cube](https://user-images.githubusercontent.com/49822262/219796863-b7edecf7-9085-40e5-b3b0-b481ab3881e1.png)
+
 One way of finding the volume of this cube would be to split it into 12 different tetrahedrons. This would be done by creating a vector from the origin to every vertex of the triangles. This tetrahedron would look like this:
 ![Screenshot 2023-02-17 163501](https://user-images.githubusercontent.com/49822262/219798260-772950fc-f322-4c16-91ce-0aa2d0a9b4af.png)
 
