@@ -88,6 +88,7 @@ bool_mod.operation = 'DIFFERENCE'
 bool_mod.object = bpy.data.objects['testsphere']
 ```
 In this case the target is the sphere and we just need to add the difference modifier to the "Cube" object and it will leave us with a mesh that is only the portion that exists outside of the target shape. So we want to get the volume of the total shape and the volume outside of the target. The final fitness score is then (Total volume) - 2*(Outside Volume). This is because we want our fitness score to be the inside volume - outside volume and the inside volume is the total volume - outside volume. Here are examples of some of the fitness scores we get with this method using a sphere and the default monkey head shape in Blender:
+
 ![fitness24868](https://user-images.githubusercontent.com/49822262/219809286-09531aae-b510-4146-a861-9ce20ad1a83f.png)
 ![fitness33349](https://user-images.githubusercontent.com/49822262/219809292-f2688793-c33c-4e53-93f3-bf20ee89ead2.png)
 ![neg574](https://user-images.githubusercontent.com/49822262/219809295-15aa2fed-bb05-4c3d-aa93-0afd7faf877e.png)
