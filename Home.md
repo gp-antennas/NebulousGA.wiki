@@ -3,7 +3,7 @@ The generation of shapes as is consists of the following steps:
 1. Generate a cube of random dimensions between 1 and 20
 `width = random.uniform(1, 20)
 depth = random.uniform(1, 20)
-height = random.uniform(1, 20)
+height = random.uniform(1, 20)`
 
 # Create first cube
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,0))
