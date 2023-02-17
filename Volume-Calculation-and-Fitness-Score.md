@@ -1,4 +1,4 @@
-Volume calculation using the tetrahedral method:
+# Volume calculation using the tetrahedral method
 
 Say we want to find the volume for a cube with 12 polygons. All meshes are made of triangles.
 ![cube](https://user-images.githubusercontent.com/49822262/219796863-b7edecf7-9085-40e5-b3b0-b481ab3881e1.png)
