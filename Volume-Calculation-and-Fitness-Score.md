@@ -72,4 +72,19 @@ The first 2 lines just set the object input into the function as the current sel
 
     return volume
 ```
-The above code will convert the mesh into a bmesh which is just a more powerful module that lets us perform more operations on mesh. Its like using a python array vs using a numpy array which might have more power and flexibility. The next 2 lines about transforming and triangulating are important because the objects don't have to be at the origin. The mesh data is local data and it needs to be converted to world data. Meaning the points in the mesh are relative to its center but now with `bm.transform()` they are relative to the origin. The triangulate feature will convert the mesh which is just a collection of points into a collection of triangles. These triangles will allow us to perform the volume calculation using the method described above.
+The above code will convert the mesh into a bmesh which is just a more powerful module that lets us perform more operations on mesh. Its like using a python array vs using a numpy array which might have more power and flexibility. The next 2 lines about transforming and triangulating are important because the objects don't have to be at the origin. The mesh data is local data and it needs to be converted to world data. Meaning the points in the mesh are relative to its center but now with `bm.transform()` they are relative to the origin. The triangulate feature will convert the mesh which is just a collection of points into a collection of triangles. These triangles will allow us to perform the volume calculation using the method described above. 
+
+Now we have to perform a "difference" boolean operation on the new combined mesh and the target shape for the fitness score. 
+```
+# Create a UV test sphere 
+bpy.ops.mesh.primitive_uv_sphere_add(radius=35, location=(0, 0, 0))
+
+# Get the active object and set its name to 'testsphere'
+testsphere = bpy.context.active_object
+testsphere.name = 'testsphere'
+
+bool_mod = cube.modifiers.new('bool_mod', 'BOOLEAN')
+bool_mod.operation = 'DIFFERENCE'
+bool_mod.object = bpy.data.objects['testsphere']
+```
+In this case the target is the sphere and we just need to add the difference modifier to the "Cube" object and it will leave us with a mesh that is only the portion that exists outside of the target shape. So we want to get the volume of the total shape and the volume outside of the target. The final fitness score is then (Total volume) - 2*(Outside Volume). This is because we want our fitness score to be the inside volume - outside volume and the inside volume is the total volume - outside volume. 
