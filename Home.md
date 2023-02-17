@@ -8,6 +8,7 @@ One way of finding the volume of this cube would be to split it into 12 differen
 
 Now, imagine adding all the tetrahedrons created like this for every polygon on the cube. You would get the volume of the cube. This makes sense if the cube is centered at the origin. If it were not then the tetrahedron would include an area outside of the cube as the vectors pointing to each vertex would have to come from the origin and those vectors make up the edges of the tetrahedron. However, this is taken into account because the normals of the polygon faces are preserved. Meshes are generated in such a way that preserves the winding order of the polygons.
 ![winding-order-triangle-unity](https://user-images.githubusercontent.com/49822262/219797484-ec9b53cc-d7f0-4377-8de1-fbff02af3007.png)
+
 The equation for volume is:
 ![latex](https://user-images.githubusercontent.com/49822262/219797549-93eaa111-61b6-4e29-b14b-cc1313d7ba47.png)
 
